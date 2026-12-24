@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIBBON STAR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1b1538;color:#f6f2ff;font:16px/1.6 'Noto Sans KR',sans-serif;word-break:keep-all}
+.wrap{max-width:520px;margin:auto;padding:14px 16px 110px}
+h1,h2,.en{font-family:Cinzel,serif;color:#f3cd6a;letter-spacing:.08em;text-align:center;margin:6px 0}
+h1{font-size:2rem}h2{font-family:'Noto Sans KR',sans-serif;font-size:1.2rem;letter-spacing:0}.en{font-size:.8rem}
+button,.btn{font:700 .95rem 'Noto Sans KR',sans-serif;min-height:46px;border-radius:30px;border:2px solid #a98d4f;background:#2c2358;color:#ffe9ae;padding:8px 14px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:3px solid #fff}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1}
+.wide{display:block;width:100%;margin:8px 0;color:#fff;border:0}
+.insta{background:linear-gradient(90deg,#d9650c,#c4266f,#7b2fe0)}.yt{background:#c9211e}
+.card{background:linear-gradient(#35208c,#2a1f66);border:2px solid #6f5fa8;border-radius:22px;padding:16px;margin:12px 0}
+.photo{width:190px;height:190px;border-radius:50%;border:5px solid #f3cd6a;box-shadow:0 0 28px #f3cd6a66;margin:14px auto;background:#fdf8ee center/cover;display:flex;align-items:center;justify-content:center;font-size:80px}
+input,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid #8575bd;background:#fff;color:#1b1538;margin:4px 0}
+.big{font:700 2.6rem Cinzel,serif;text-align:center;font-variant-numeric:tabular-nums}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#221a4a;border-top:1px solid #6f5fa8;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border-color:transparent;background:none;border-radius:16px;color:#cfc6ee;padding:4px;font-size:.8rem}
+nav button.on{border-color:#f3cd6a;background:#4a3a55;color:#ffe9ae}nav span{display:block;font-size:1.5rem}
+.track{position:relative;height:70px;border:2px solid #8575bd;border-radius:14px;overflow:hidden}
+.zone{position:absolute;left:42%;width:16%;top:0;bottom:0;background:#f3cd6a55}
+.dot{position:absolute;top:16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#ff5c93}
+</style></head><body>
+<div class="wrap"><header>
+<h1>👑 RIBBON STAR</h1><div class="en">KANG HEE SUN RHYTHMIC GYMNASTICS</div>
+<div class="row"><button id="admin">🔒 ADMIN</button><button id="bgm">🎵 힐링 BGM OFF</button></div>
+<div id="sns"></div></header><main id="app"></main></div><nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const NAMES=`바른 서기,발끝 포인·플렉스,어깨 돌리기,팔 옆으로 펴기,제자리 걷기
+발뒤꿈치 들기,팔 물결,무릎 굽혔다 펴기,발끝 걷기,인사 동작
+한 발 서기,다리 앞으로 뻗기,손목 원 그리기,옆으로 걷기,가벼운 제자리 뛰기
+파세 준비,다리 옆으로 뻗기,몸통 옆으로 기울이기,샤세 앞으로,공 양손 굴리기
+파세 균형,발끝으로 돌기 준비,샤세 옆으로,공 던져 두 손으로 받기,리본 큰 원 그리기
+다리 뒤로 뻗기,리본 뱀 모양,제자리 반 바퀴 돌기,모둠발 점프,후프 잡고 팔 흔들기
+후프 바닥에서 돌리기,리본 나선 모양,스킵 스텝,공 튀겨 받기,낮은 아라베스크
+고양이 점프 준비,고양이 점프,후프 몸 앞에서 돌리기,리본 8자 그리기,두 발 제자리 돌기
+줄 앞으로 넘기,공 팔에서 굴리기,파세 발끝 균형,갤럽 점프,리본과 샤세 연결
+후프 굴려 보내기,낮은 아라베스크 균형,스텝과 팔 연결,가위 점프,짧은 작품 만들기`.split('\n').map(x=>x.split(','));
+let data={name:'KANG HEE SUN',photo:'',insta:'',youtube:'',pass:'',moves:{}};
+let tab='studio',admin=false,timer=null,level=1,audio=null;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//i.test(u||'')?u:'';
+const move=(l,i)=>({n:NAMES[l-1]?.[i]||'',u:'',...data.moves[l+'-'+i]});
+const save=()=>{if(!ls.set('rs-draft',data))alert('이 기기에 임시 저장하지 못했어요. 바로 "저장 파일 받기"를 눌러 주세요.')};
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function sns(){$('#sns').innerHTML=[['insta','📷 강희선 리듬체조 인스타'],['youtube','▶️ 강희선 리듬체조 유튜브']].map(([k,t])=>url(data[k])?`<a class="btn wide ${k=='insta'?'insta':'yt'}" href="${esc(data[k])}" target="_blank" rel="noopener">${t} ↗</a>`:'').join('')}
+function stop(){clearInterval(timer);timer=null}
+function render(){stop();sns();$('#admin').textContent=admin?'🔓 ADMIN 나가기':'🔒 ADMIN';
+[...$('#nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t==tab));pages[tab]();scrollTo(0,0)}
+const pages={
+studio(){$('#app').innerHTML=`<div class="card"><div class="en">✦ RHYTHMIC GYMNASTICS STUDIO ✦</div>
+<div class="photo" id="ph">${data.photo?'':'🎀'}</div><div class="en">DIRECTOR · ${esc(data.name)}</div>
+${admin?`<label>내 사진 바꾸기<input type="file" accept="image/*" id="file"></label><label>원장 이름<input id="nm" value="${esc(data.name)}"></label>
+<label>인스타 링크 (https://)<input id="in" value="${esc(data.insta)}"></label><label>유튜브 링크 (https://)<input id="yu" value="${esc(data.youtube)}"></label>
+<button class="wide" id="keep">적용하기</button><button class="wide" id="export" style="background:#a9780f">⬇️ 저장 파일 받기 (data.json)</button><p>받은 data.json을 GitHub에 올려야 아이들에게 보여요.</p>`:''}</div>
+<div class="card"><h2>연습 전 약속</h2>어른에게 말하고, 주변을 치우고 해요. 아프거나 어지러우면 바로 멈춰요. 다리 찢기와 허리 꺾기를 혼자 억지로 하지 않아요.</div>`;
+if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(data.photo))$('#ph').style.backgroundImage=`url(${data.photo})`;
+if(!admin)return;
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=400;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,400,400);data.photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(img.src);save();render()};img.onerror=()=>alert('이 사진은 열 수 없어요. JPG 사진을 골라 주세요.');img.src=URL.createObjectURL(f)};
+const apply=()=>{const i=$('#in').value.trim(),y=$('#yu').value.trim();if((i&&!url(i))||(y&&!url(y))){alert('링크는 https:// 로 시작해야 해요.');return false}Object.assign(data,{name:$('#nm').value.trim(),insta:i,youtube:y});save();sns();return true};
+$('#keep').onclick=()=>{if(apply())alert('적용했어요.')};
+$('#export').onclick=()=>{if(!apply())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='data.json';a.click()}},
+class(){const done=ls.get('rs-done')||{};$('#app').innerHTML=`<h2>클래스 · 레벨 ${level}</h2><p style="text-align:center">5동작 × 3분 = 15분</p>
+<div class="row"><button id="prev">← 이전</button><select id="lv" aria-label="레벨 고르기">${Array.from({length:100},(_,i)=>`<option value="${i+1}" ${i+1==level?'selected':''}>레벨 ${i+1}</option>`).join('')}</select><button id="next">다음 →</button></div>
+${[0,1,2,3,4].map(i=>{const m=move(level,i),k=level+'-'+i;return `<div class="card"><h2>${i+1}. ${esc(m.n||'준비 중인 동작')} ${done[k]?'⭐':''}</h2>
+${url(m.u)?`<a class="btn wide yt" href="${esc(m.u)}" target="_blank" rel="noopener">▶️ 영상 보기 ↗</a>`:'<p style="text-align:center">영상 준비 중</p>'}
+<div class="big" id="t${i}">3:00</div><button class="wide" data-go="${i}">3분 시작</button>
+${admin?`<label>동작 이름<input id="n${i}" value="${esc(m.n)}"></label><label>영상 링크<input id="u${i}" value="${esc(m.u)}" placeholder="https://youtu.be/..."></label><button class="wide" data-save="${i}">이 동작 적용</button>`:''}</div>`}).join('')}`;
+const go=n=>{level=Math.min(100,Math.max(1,n));render()};
+$('#prev').onclick=()=>go(level-1);$('#next').onclick=()=>go(level+1);$('#lv').onchange=e=>go(+e.target.value);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();const i=+b.dataset.go,end=Date.now()+180000;
+document.querySelectorAll('[data-go]').forEach(x=>{x.textContent='3분 시작';$('#t'+x.dataset.go).textContent='3:00'});b.textContent='다시 시작';
+timer=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('#t'+i).textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){stop();$('#t'+i).textContent='완료 ⭐';const d=ls.get('rs-done')||{};d[level+'-'+i]=1;ls.set('rs-done',d)}},250)});
+document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const i=b.dataset.save,u=$('#u'+i).value.trim();if(u&&!url(u))return alert('링크는 https:// 로 시작해야 해요.');data.moves[level+'-'+i]={n:$('#n'+i).value.trim(),u};save();b.textContent='적용했어요 (저장 파일 받기 필요)'})},
+play(){$('#app').innerHTML=`<div class="card"><h2>🎀 박자 맞추기 게임</h2><div class="track"><div class="zone"></div><div class="dot" id="dot"></div></div><div class="big" id="sc">0</div><p id="msg" style="text-align:center">공이 가운데 올 때 눌러요. 10번!</p><div class="row"><button id="start">시작</button><button id="hit">지금!</button></div></div>
+<div class="card"><h2>점수 계산기</h2><p>난도 + 예술 + 실시 − 감점</p>${['난도 D','예술 A','실시 E','감점'].map((n,i)=>`<label>${n}<input type="number" min="0" step="0.05" inputmode="decimal" class="s" id="s${i}"></label>`).join('')}<div class="big" id="sum">0.00</div></div>`;
+let x=4,n=10,score=0,t=0;
+$('#start').onclick=()=>{stop();n=0;score=0;$('#sc').textContent=0;$('#msg').textContent='준비!';timer=setInterval(()=>{t+=.05;x=50+46*Math.sin(t);$('#dot').style.left=x+'%'},30)};
+$('#hit').onclick=()=>{if(n>=10||!timer)return;n++;const ok=Math.abs(x-50)<=8;if(ok)score+=10;$('#sc').textContent=score;$('#msg').textContent=(ok?'딱 맞았어요!':'조금만 더!')+` ${n}/10`;if(n==10)stop()};
+document.querySelectorAll('.s').forEach(e=>e.oninput=()=>{const v=i=>Math.max(0,+$('#s'+i).value||0);$('#sum').textContent=Math.max(0,v(0)+Math.min(10,v(1))+Math.min(10,v(2))-v(3)).toFixed(2)})},
+me(){const n=Object.keys(ls.get('rs-done')||{}).length;$('#app').innerHTML=`<div class="card"><h2>나의 기록</h2><div class="big">⭐ ${n}</div><p style="text-align:center">끝까지 연습한 동작 수<br>이 휴대폰에만 저장돼요.</p></div>`}};
+$('#nav').innerHTML=[['studio','👑','스튜디오'],['class','🎬','클래스·무대'],['play','❤️','연습실'],['me','📷','나의 기록']].map(([t,i,n])=>`<button data-t="${t}"><span>${i}</span>${n}</button>`).join('');
+[...$('#nav').children].forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$('#admin').onclick=async()=>{if(admin){admin=false;return render()}
+const p=prompt(data.pass?'관리자 비밀번호':'처음이에요. 새 관리자 비밀번호를 정해 주세요 (8자 이상)');if(!p)return;
+if(!data.pass&&p.length<8)return alert('8자 이상으로 정해 주세요.');
+const h=await hash(p);if(data.pass&&h!==data.pass)return alert('비밀번호가 달라요.');
+const draft=ls.get('rs-draft');if(draft&&draft.moves&&(!data.pass||draft.pass===data.pass))data=draft;
+data.pass=h;admin=true;save();render()};
+$('#bgm').onclick=()=>{if(audio){audio.close();audio=null;$('#bgm').textContent='🎵 힐링 BGM OFF';return}
+audio=new (window.AudioContext||window.webkitAudioContext)();const c=audio,notes=[262,330,392,494,440,392,330,294];let i=0;
+const play=()=>{if(c!==audio)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.frequency.value=notes[i++%8];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(c.destination);o.start(t);o.stop(t+1.7);setTimeout(play,700)};play();$('#bgm').textContent='🎵 힐링 BGM ON'};
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.moves)data={...data,...d}}).catch(()=>{}).finally(render);
+</script></body></html>
