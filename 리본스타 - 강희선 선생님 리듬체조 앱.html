@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리본스타 - 리듬체조 강희선 선생님과 함께하는 재밌는 키가 쑥쑥 체조 시간</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        window.createFallbackSvgUri = function(type) {
+            const labels = { hoop: 'HOOP', ball: 'BALL', clubs: 'CLUBS', ribbon: 'RIBBON' };
+            const shapes = {
+                hoop: '<circle cx="100" cy="100" r="44" fill="none" stroke="#E12D6C" stroke-width="10"/><circle cx="100" cy="100" r="44" fill="none" stroke="#F2E3C6" stroke-width="2" stroke-dasharray="6 4"/>',
+                ball: '<circle cx="100" cy="100" r="40" fill="#F85C91"/><circle cx="86" cy="86" r="11" fill="#FFFFFF" opacity="0.65"/>',
+                clubs: '<g transform="rotate(-22 100 100)"><rect x="85" y="54" width="10" height="86" rx="5" fill="#E12D6C"/><circle cx="90" cy="142" r="7" fill="#D4AF37"/></g><g transform="rotate(22 100 100)"><rect x="105" y="54" width="10" height="86" rx="5" fill="#F85C91"/><circle cx="110" cy="142" r="7" fill="#D4AF37"/></g>',
+                ribbon: '<line x1="65" y1="145" x2="105" y2="85" stroke="#B8860B" stroke-width="4" stroke-linecap="round"/><path d="M105 85 C 135 55, 150 95, 120 115 C 95 130, 130 155, 155 135" fill="none" stroke="#E12D6C" stroke-width="8" stroke-linecap="round"/>'
+            };
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFE8F0"/><circle cx="100" cy="100" r="88" fill="#FFF7FA" stroke="#D4AF37" stroke-width="6"/>' + (shapes[type] || shapes.ribbon) + '<text x="100" y="176" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#881337">' + (labels[type] || 'STAR') + '</text></svg>';
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        };
+
+        window.handleImageFallback = function(imgEl, type) {
+            if (!imgEl) return;
+            if (!imgEl.dataset.fallbackApplied) {
+                imgEl.dataset.fallbackApplied = 'true';
+                imgEl.src = window.createFallbackSvgUri(type);
+            }
+        };
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        ribbon: {
+                            50: '#FFF1F5',
+                            100: '#FFE0EA',
+                            200: '#FFC2D6',
+                            300: '#FF94B8',
+                            400: '#F85C91',
+                            500: '#E12D6C',
+                            600: '#BE185D',
+                            700: '#881337',
+                            800: '#5C112B',
+                        },
+                        champagne: {
+                            50: '#FDFBF7',
+                            100: '#F9F3E5',
+                            200: '#F2E3C6',
+                            300: '#E5C896',
+                            400: '#D4AF37',
+                            500: '#B8860B',
+                        },
+                        lavender: {
+                            50: '#FDF4FF',
+                            100: '#FAE8FF',
+                            200: '#F5D0FE',
+                            500: '#A21CAF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body {
+            background-color: #FFE4EE;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(242, 227, 198, 0.65) 0%, transparent 50%),
+                radial-gradient(circle at 50% 88%, rgba(255, 194, 214, 0.78) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.11'%3E%3Cpath d='M32 10c2.2 5.2 6.2 8.2 10.5 10.5-4.3 2.2-8.3 5.2-10.5 10.5-2.2-5.3-6.2-8.3-10.5-10.5 4.3-2.3 8.3-5.3 10.5-10.5zm0 26c1.6 3.8 4.2 6.2 7.5 7.5-3.3 1.4-5.9 3.8-7.5 7.5-1.6-3.7-4.2-6.1-7.5-7.5 3.3-1.3 5.9-3.7 7.5-7.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #4A1525;
+        }
+        .royal-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 241, 245, 0.95) 100%);
+            border: 1.5px solid #E5C896;
+            box-shadow: 0 10px 28px -6px rgba(225, 45, 108, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .royal-gold-gradient {
+            background: linear-gradient(135deg, #F2E3C6 0%, #D4AF37 50%, #B8860B 100%);
+        }
+        .princess-btn {
+            background: linear-gradient(135deg, #FF7AA8 0%, #E12D6C 55%, #BE185D 100%);
+            border: 1px solid #F2E3C6;
+            box-shadow: 0 4px 14px rgba(225, 45, 108, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+        .princess-btn:hover {
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45), 0 4px 14px rgba(225, 45, 108, 0.4);
+        }
+        .tab-content { animation: fadeIn 0.28s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center selection:bg-ribbon-200 selection:text-ribbon-800 overflow-x-hidden">
+
+    <!-- 메인 앱 프레임 -->
+    <div class="w-full max-w-xl bg-gradient-to-b from-[#FFF9FB] via-[#FFF2F6] to-[#FDF7F0] min-h-screen shadow-[0_0_50px_rgba(225,45,108,0.14)] sm:border-x border-champagne-300/70 flex flex-col relative pb-24 overflow-x-hidden">
+
+        <!-- 최상단 황금 실크 라인 -->
+        <div class="h-1 w-full royal-gold-gradient shrink-0"></div>
+
+        <!-- 1. 미니멀 럭셔리 로열 헤더 -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-champagne-200/80 px-4 py-3 shadow-[0_2px_16px_rgba(136,19,55,0.06)]">
+            <div class="flex items-center justify-between gap-2">
+                <button type="button" id="coachModeBtn" onclick="toggleCoachMode()" title="선생님 전용 수정 잠금/해제"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ribbon-50 hover:bg-ribbon-100 text-ribbon-700 border border-champagne-300 text-[11px] font-bold transition active:scale-95">
+                    <i id="coachModeIcon" data-lucide="lock" class="w-3 h-3 text-champagne-500 shrink-0"></i>
+                    <span id="coachModeLabel" class="whitespace-nowrap">잠금</span>
+                </button>
+
+                <div class="flex flex-col items-center justify-center cursor-pointer min-w-0 px-1" onclick="switchTab('guide')">
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs">👑</span>
+                        <h1 class="text-base font-bold bg-gradient-to-r from-ribbon-700 via-ribbon-500 to-champagne-500 bg-clip-text text-transparent tracking-tight whitespace-nowrap">리본스타</h1>
+                    </div>
+                    <span class="font-serif italic text-[10px] font-bold text-champagne-500 tracking-widest uppercase whitespace-nowrap">Royal Rhythmic Studio</span>
+                </div>
+
+                <button type="button" onclick="copyInviteLink()" title="초대 링크 복사하기"
+                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-champagne-50 hover:bg-champagne-100 text-ribbon-700 border border-champagne-300 text-[11px] font-bold transition active:scale-95">
+                    <i data-lucide="share-2" class="w-3 h-3 text-champagne-500 shrink-0"></i>
+                    <span class="whitespace-nowrap">공유</span>
+                </button>
+            </div>
+
+            <!-- 2줄: 강희선 선생님 인스타그램 전용 슬림 링크 바 -->
+            <div class="mt-2.5 pt-2 border-t border-ribbon-100/70 flex items-center justify-between gap-2">
+                <a id="coachInstagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 min-w-0 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full bg-gradient-to-r from-ribbon-500 via-ribbon-600 to-champagne-500 text-white text-[11px] font-bold shadow-2xs hover:opacity-95 transition">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span id="coachInstagramLabel" class="truncate">강희선 선생님 인스타그램 바로가기</span>
+                    <i data-lucide="arrow-up-right" class="w-3 h-3 shrink-0 opacity-90"></i>
+                </a>
+                <button type="button" onclick="openInstagramLinkModal()" title="인스타그램 주소 설정 (선생님 전용)"
+                    class="shrink-0 w-7 h-7 rounded-full bg-ribbon-50 hover:bg-ribbon-100 border border-champagne-300 text-ribbon-600 flex items-center justify-center transition">
+                    <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 메인 콘텐츠 영역 -->
+        <main class="flex-1 px-4 pt-4">
+
+            <!-- ==================== TAB 1: 홈 · 가이드 ==================== -->
+            <section id="tab-guide" class="tab-content space-y-5">
+
+                <!-- 럭셔리 에디토리얼 커버 카드 -->
+                <div class="relative overflow-hidden rounded-[28px] bg-white border border-champagne-300 shadow-[0_14px_34px_-10px_rgba(225,45,108,0.16)]">
+                    <div class="h-28 bg-gradient-to-b from-ribbon-100/90 via-ribbon-50/70 to-white relative">
+                        <div class="absolute inset-x-0 top-3 flex justify-center">
+                            <span class="px-3 py-1 rounded-full bg-white/95 border border-champagne-300 text-[10px] font-bold text-ribbon-700 tracking-wide shadow-2xs">
+                                ✦ RIBBON STAR · 공식 키즈 리듬체조 클래스 ✦
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="-mt-16 px-5 pb-6 flex flex-col items-center text-center relative z-10">
+                        <div onclick="triggerHeroPhotoUpload()" title="클릭해서 대표 사진 변경 (선생님 전용)"
+                            class="group relative w-28 h-28 rounded-full p-1 royal-gold-gradient shadow-md cursor-pointer transition transform hover:scale-[1.03] mb-3">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-white border-2 border-white relative flex items-center justify-center">
+                                <img id="heroCustomPhoto" src="1000088195.png" alt="강희선 선생님 대표 캐릭터" class="w-full h-full object-cover" onerror="handleImageFallback(this, 'ribbon')">
+                                <div class="absolute inset-0 bg-ribbon-900/45 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white">
+                                    <i data-lucide="camera" class="w-4 h-4 text-champagne-200"></i>
+                                    <span class="text-[10px] font-bold mt-0.5">사진 변경</span>
+                                </div>
+                            </div>
+                            <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white border border-champagne-400 shadow-xs flex items-center justify-center text-xs">
+                                📷
+                            </span>
+                            <input type="file" id="heroPhotoInput" accept="image/*" class="hidden" onchange="handleHeroPhotoChange(event)">
+                        </div>
+
+                        <div class="flex items-center justify-center gap-1.5 mb-1">
+                            <p class="text-[11px] font-bold text-champagne-500 tracking-wider">PRINCESS RHYTHMIC GYMNASTICS</p>
+                            <button type="button" onclick="openHeroTextModal()" title="제목·인사말 수정 (선생님 전용)"
+                                class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-ribbon-50 hover:bg-ribbon-100 text-ribbon-600 border border-champagne-300 text-[10px] font-bold transition">
+                                ✏️ 문구수정
+                            </button>
+                        </div>
+                        <h2 id="heroMainTitle" class="text-lg font-bold text-ribbon-800 leading-snug tracking-tight break-keep mb-2">
+                            리듬체조 강희선 선생님과 함께하는<br>
+                            <span class="text-ribbon-600">재밌는 키가 쑥쑥 체조 시간</span>
+                        </h2>
+                        <p id="heroSubDesc" class="text-xs text-ribbon-700/80 leading-relaxed max-w-xs break-keep mb-4">
+                            바른 자세와 키 크는 스트레칭, 우아한 수구 동작까지<br>우리 아이 첫 리듬체조의 꿈을 함께 키워요.
+                        </p>
+
+                        <!-- 4명의 강희선 선생님 3D 캐릭터 미니 쇼케이스 -->
+                        <div class="w-full max-w-sm bg-gradient-to-r from-ribbon-50/90 via-champagne-50 to-ribbon-50/90 border border-champagne-300/90 rounded-2xl p-2.5 mb-4 shadow-2xs">
+                            <p class="text-[10px] font-bold text-ribbon-700 mb-2">✨ 강희선 선생님과 함께 배우는 4대 수구 캐릭터 ✨</p>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button type="button" onclick="jumpToApparatus('hoop')" class="group flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full p-0.5 royal-gold-gradient shadow-xs group-hover:scale-105 transition">
+                                        <img id="hero-mini-hoop" src="1000088196.png" alt="후프 선생님" class="w-full h-full rounded-full object-cover bg-white" onerror="handleImageFallback(this, 'hoop')">
+                                    </div>
+                                    <span class="text-[10px] font-bold text-ribbon-800 mt-1">후프</span>
+                                </button>
+                                <button type="button" onclick="jumpToApparatus('ball')" class="group flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full p-0.5 royal-gold-gradient shadow-xs group-hover:scale-105 transition">
+                                        <img id="hero-mini-ball" src="1000088198.png" alt="볼 선생님" class="w-full h-full rounded-full object-cover bg-white" onerror="handleImageFallback(this, 'ball')">
+                                    </div>
+                                    <span class="text-[10px] font-bold text-ribbon-800 mt-1">볼</span>
+                                </button>
+                                <button type="button" onclick="jumpToApparatus('clubs')" class="group flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full p-0.5 royal-gold-gradient shadow-xs group-hover:scale-105 transition">
+                                        <img id="hero-mini-clubs" src="1000088197.png" alt="곤봉 선생님" class="w-full h-full rounded-full object-cover bg-white" onerror="handleImageFallback(this, 'clubs')">
+                                    </div>
+                                    <span class="text-[10px] font-bold text-ribbon-800 mt-1">곤봉</span>
+                                </button>
+                                <button type="button" onclick="jumpToApparatus('ribbon')" class="group flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full p-0.5 royal-gold-gradient shadow-xs group-hover:scale-105 transition">
+                                        <img id="hero-mini-ribbon" src="1000088195.png" alt="리본 선생님" class="w-full h-full rounded-full object-cover bg-white" onerror="handleImageFallback(this, 'ribbon')">
+                                    </div>
+                                    <span class="text-[10px] font-bold text-ribbon-800 mt-1">리본</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full grid grid-cols-2 gap-2 max-w-xs">
+                            <button type="button" onclick="switchTab('feed')" class="princess-btn py-2.5 px-3 rounded-2xl text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                                <span>수업 영상·정보</span>
+                            </button>
+                            <button type="button" onclick="openWriteModal()" class="py-2.5 px-3 rounded-2xl bg-champagne-50 hover:bg-champagne-100 text-ribbon-800 border border-champagne-300 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-500"></i>
+                                <span>새 글·영상 등록</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-2.5 flex items-center gap-2">
+                            <button type="button" onclick="triggerHeroPhotoUpload()" class="text-[11px] text-ribbon-500 hover:text-ribbon-700 font-semibold underline underline-offset-2">
+                                <span id="heroPhotoBtnLabel">대표 사진 변경하기</span>
+                            </button>
+                            <button type="button" id="resetHeroPhotoBtn" onclick="resetHeroPhoto(event)" class="hidden text-[11px] text-champagne-600 hover:underline font-semibold">
+                                · 기본 캐릭터 복원
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1: 첫 수업 준비물 -->
+                <div class="royal-card rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl royal-gold-gradient text-white font-serif italic font-bold text-xs shadow-xs">Chapter I</span>
+                            <h3 class="font-bold text-base text-ribbon-800">공주님의 드레스룸: 첫 수업 준비물</h3>
+                        </div>
+                        <span class="text-xs text-champagne-500 font-semibold">✦ 입문 필수</span>
+                    </div>
+                    <p class="text-xs text-ribbon-700/80 mb-3.5">바른 자세 교정과 안전한 움직임을 위해 몸의 선이 예쁘게 드러나는 복장을 준비해 주세요.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white/95 rounded-2xl p-3.5 border border-champagne-300/80 shadow-xs">
+                            <div class="w-9 h-9 rounded-xl bg-ribbon-100 flex items-center justify-center text-lg mb-2 border border-champagne-200">🩰</div>
+                            <h4 class="font-bold text-sm text-ribbon-800 mb-1">하프 슈즈 (토슈즈)</h4>
+                            <p class="text-xs text-ribbon-700/85 leading-relaxed">발가락과 발볼만 감싸는 전용 슈즈예요. 피봇(회전) 동작 시 매끄럽게 돌고 발등을 예쁘게 펴줍니다.</p>
+                        </div>
+                        <div class="bg-white/95 rounded-2xl p-3.5 border border-champagne-300/80 shadow-xs">
+                            <div class="w-9 h-9 rounded-xl bg-lavender-100 flex items-center justify-center text-lg mb-2 border border-champagne-200">👗</div>
+                            <h4 class="font-bold text-sm text-ribbon-800 mb-1">연습용 레오타드</h4>
+                            <p class="text-xs text-ribbon-700/85 leading-relaxed">입문 단계에서는 단정한 민소매·반팔 연습용 레오타드와 발목이 보이는 레깅스면 충분해요.</p>
+                        </div>
+                        <div class="bg-white/95 rounded-2xl p-3.5 border border-champagne-300/80 shadow-xs">
+                            <div class="w-9 h-9 rounded-xl bg-champagne-100 flex items-center justify-center text-lg mb-2 border border-champagne-300">👑</div>
+                            <h4 class="font-bold text-sm text-ribbon-800 mb-1">깔끔한 번 헤어</h4>
+                            <p class="text-xs text-ribbon-700/85 leading-relaxed">후프와 리본이 머리카락에 걸리지 않도록 실핀과 헤어망으로 티아라처럼 단정히 올려 묶어요.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: 키가 쑥쑥 자라는 기초 스트레칭 & 자세 체크리스트 -->
+                <div class="royal-card rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl royal-gold-gradient text-white font-serif italic font-bold text-xs shadow-xs">Chapter II</span>
+                            <h3 class="font-bold text-base text-ribbon-800">키가 쑥쑥! 기초 스트레칭 체크리스트</h3>
+                        </div>
+                        <span id="stretchProgressBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-champagne-100 text-ribbon-700 border border-champagne-300">0 / 5 완료</span>
+                    </div>
+                    <p class="text-xs text-ribbon-700/80 mb-3">강희선 선생님과 약속한 매일 15분 키 성장 루틴이에요. 완료한 동작을 터치해 보세요!</p>
+
+                    <div class="w-full h-2.5 bg-ribbon-100/80 rounded-full overflow-hidden mb-4 p-0.5 border border-champagne-200">
+                        <div id="stretchProgressBar" class="h-full rounded-full bg-gradient-to-r from-ribbon-400 via-ribbon-500 to-champagne-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div id="stretchChecklistContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Step 3: 4대 수구 입문 가이드 -->
+                <div class="royal-card rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl royal-gold-gradient text-white font-serif italic font-bold text-xs shadow-xs">Chapter III</span>
+                            <h3 class="font-bold text-base text-ribbon-800">4대 수구 보석함 & 크기 선택 팁</h3>
+                        </div>
+                        <span class="text-xs text-champagne-500 font-semibold">터치해서 보기 ✨</span>
+                    </div>
+                    <p class="text-xs text-ribbon-700/80 mb-3.5">입문 시기에는 <strong>후프 · 볼</strong>로 감각을 익힌 뒤 <strong>곤봉 · 리본</strong>으로 나아갑니다. 수구별 강희선 선생님 3D 캐릭터를 눌러보세요!</p>
+
+                    <div class="grid grid-cols-4 gap-2 mb-3.5" id="apparatusSelector">
+                        <button type="button" onclick="selectApparatus('hoop')" data-app="hoop" class="app-btn active flex flex-col items-center py-2.5 px-1.5 rounded-2xl border-2 border-champagne-400 bg-gradient-to-b from-ribbon-100 to-champagne-100 text-ribbon-800 shadow-xs transition">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-champagne-400 bg-white shadow-xs mb-1.5">
+                                <img id="app-thumb-hoop" src="1000088196.png" alt="후프 시범 아이콘" class="w-full h-full object-cover" onerror="handleImageFallback(this, 'hoop')">
+                            </div>
+                            <span class="text-xs font-bold">후프</span>
+                        </button>
+                        <button type="button" onclick="selectApparatus('ball')" data-app="ball" class="app-btn flex flex-col items-center py-2.5 px-1.5 rounded-2xl border border-champagne-200 bg-white/90 text-ribbon-700 hover:bg-ribbon-50 transition">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-champagne-300 bg-white shadow-xs mb-1.5">
+                                <img id="app-thumb-ball" src="1000088198.png" alt="볼 시범 아이콘" class="w-full h-full object-cover" onerror="handleImageFallback(this, 'ball')">
+                            </div>
+                            <span class="text-xs font-semibold">볼</span>
+                        </button>
+                        <button type="button" onclick="selectApparatus('clubs')" data-app="clubs" class="app-btn flex flex-col items-center py-2.5 px-1.5 rounded-2xl border border-champagne-200 bg-white/90 text-ribbon-700 hover:bg-ribbon-50 transition">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-champagne-300 bg-white shadow-xs mb-1.5">
+                                <img id="app-thumb-clubs" src="1000088197.png" alt="곤봉 시범 아이콘" class="w-full h-full object-cover" onerror="handleImageFallback(this, 'clubs')">
+                            </div>
+                            <span class="text-xs font-semibold">곤봉</span>
+                        </button>
+                        <button type="button" onclick="selectApparatus('ribbon')" data-app="ribbon" class="app-btn flex flex-col items-center py-2.5 px-1.5 rounded-2xl border border-champagne-200 bg-white/90 text-ribbon-700 hover:bg-ribbon-50 transition">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-champagne-300 bg-white shadow-xs mb-1.5">
+                                <img id="app-thumb-ribbon" src="1000088195.png" alt="리본 시범 아이콘" class="w-full h-full object-cover" onerror="handleImageFallback(this, 'ribbon')">
+                            </div>
+                            <span class="text-xs font-semibold">리본</span>
+                        </button>
+                    </div>
+                    <input type="file" id="apparatusIconInput" accept="image/*" class="hidden" onchange="handleApparatusIconChange(event)">
+
+                    <div id="apparatusDetailCard" class="rounded-2xl bg-gradient-to-br from-white via-ribbon-50/90 to-champagne-100/70 border border-champagne-300 p-4 shadow-inner"></div>
+                </div>
+
+                <!-- 피드 이동 배너 -->
+                <div class="bg-gradient-to-r from-ribbon-100 via-champagne-100 to-ribbon-100 border-2 border-champagne-300 rounded-3xl p-4 flex items-center justify-between gap-3 shadow-sm">
+                    <div>
+                        <p class="text-xs font-bold text-ribbon-800">강희선 선생님과 친구들의 연습 영상이 궁금하신가요?</p>
+                        <p class="text-[11px] text-ribbon-700 mt-0.5">영상·정보 공유 탭에서 기초 동작 영상과 연습 팁을 함께 나누세요!</p>
+                    </div>
+                    <button type="button" onclick="switchTab('feed')" class="princess-btn shrink-0 px-4 py-2.5 text-white text-xs font-bold rounded-full transition">
+                        영상 보러가기 →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: 영상 · 정보 공유 피드 ==================== -->
+            <section id="tab-feed" class="tab-content hidden space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <h2 class="text-base font-bold text-ribbon-800 truncate">👑 수업 영상 & 정보 나눔</h2>
+                        <p class="text-[11px] text-ribbon-700/80 truncate">강희선 선생님의 기초 영상과 연습 팁</p>
+                    </div>
+                    <button type="button" onclick="openWriteModal()" class="princess-btn shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-white text-xs font-bold transition active:scale-95">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>글·영상 올리기</span>
+                    </button>
+                </div>
+
+                <div class="royal-card rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-ribbon-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="스트레칭, 리본 기초, 하프슈즈..." 
+                                class="w-full pl-8 pr-7 py-1.5 bg-white border border-champagne-200 rounded-full text-xs text-ribbon-800 placeholder:text-ribbon-400/80 focus:outline-none focus:ring-2 focus:ring-ribbon-200">
+                            <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-ribbon-400 hover:text-ribbon-600">
+                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <select id="sortSelect" onchange="renderFeed()" class="shrink-0 bg-white border border-champagne-300 rounded-full px-2.5 py-1.5 text-[11px] font-bold text-ribbon-800 focus:outline-none">
+                            <option value="latest">최신순</option>
+                            <option value="likes">응원순</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="categoryFilterBar">
+                        <button type="button" onclick="setCategory('전체')" data-cat="전체" class="cat-btn active shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition princess-btn text-white">전체</button>
+                        <button type="button" onclick="setCategory('기초 스트레칭')" data-cat="기초 스트레칭" class="cat-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition bg-white border border-champagne-200 text-ribbon-700 hover:bg-ribbon-50">기초 스트레칭</button>
+                        <button type="button" onclick="setCategory('수구 기초')" data-cat="수구 기초" class="cat-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition bg-white border border-champagne-200 text-ribbon-700 hover:bg-ribbon-50">수구 기초</button>
+                        <button type="button" onclick="setCategory('준비물·팁')" data-cat="준비물·팁" class="cat-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition bg-white border border-champagne-200 text-ribbon-700 hover:bg-ribbon-50">준비물·팁</button>
+                        <button type="button" onclick="setCategory('수업 일기')" data-cat="수업 일기" class="cat-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition bg-white border border-champagne-200 text-ribbon-700 hover:bg-ribbon-50">수업 일기</button>
+                    </div>
+                </div>
+
+                <div id="feedContainer" class="space-y-4">
+                    <div class="royal-card text-center py-10 rounded-3xl">
+                        <div class="text-2xl mb-2 animate-bounce">👑</div>
+                        <p class="text-xs font-bold text-ribbon-700">로열 체조방 소식을 불러오는 중입니다...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: 내 연습장 ==================== -->
+            <section id="tab-my" class="tab-content hidden space-y-5">
+                <div class="royal-card rounded-3xl p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-lg">👑</span>
+                        <h2 class="text-base font-bold text-ribbon-800">우리 아이 비밀 연습장</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-champagne-300 text-center">
+                            <p class="text-[11px] text-ribbon-700 font-semibold">오늘 스트레칭 달성</p>
+                            <p id="myStretchStat" class="text-lg font-bold text-ribbon-600 mt-0.5">0 / 5 완료</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-champagne-300 text-center">
+                            <p class="text-[11px] text-ribbon-700 font-semibold">보석함 저장 게시물</p>
+                            <p id="myBookmarkStat" class="text-lg font-bold text-champagne-500 mt-0.5">0개</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-bold text-ribbon-800">✨ 오늘의 스트레칭 체크 현황</h3>
+                        <button type="button" onclick="resetStretchChecklist()" class="text-[11px] text-ribbon-500 hover:underline font-medium">초기화</button>
+                    </div>
+                    <div id="myStretchList" class="space-y-1.5"></div>
+                </div>
+
+                <div class="royal-card rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-bold text-ribbon-800">🎀 오늘의 키가 쑥쑥 연습 일기</h3>
+                        <span class="text-[11px] text-champagne-500 font-semibold">나만의 비밀 기록</span>
+                    </div>
+                    <p class="text-xs text-ribbon-700/80 mb-2.5">오늘 수업에서 배운 동작이나 칭찬받은 점을 자유롭게 기록해 보세요!</p>
+                    <form onsubmit="saveDiaryNote(event)" class="space-y-2.5">
+                        <textarea id="diaryInput" rows="3" placeholder="예: 오늘 강희선 선생님께 발등 포인 자세를 칭찬받았어요! 집에서도 나비 자세 5분 연습 완료!" 
+                            class="w-full p-3 bg-white border border-champagne-300 rounded-2xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300"></textarea>
+                        <div class="flex justify-end">
+                            <button type="submit" class="princess-btn px-4 py-2 text-white text-xs font-bold rounded-full transition">일기 저장하기 ✨</button>
+                        </div>
+                    </form>
+                    <div id="diarySavedList" class="mt-3 space-y-2"></div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-ribbon-800 px-1">🔖 보석함에 저장한 가이드 & 영상</h3>
+                    <div id="bookmarkedContainer" class="space-y-4"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 3. 하단 네비게이션 바 -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-white/95 backdrop-blur-md border-t-2 border-champagne-300 px-3 py-2 shadow-[0_-6px_20px_rgba(225,45,108,0.1)]">
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="switchTab('guide')" data-nav="guide" class="nav-btn active flex flex-col items-center justify-center py-2 rounded-2xl text-ribbon-600 bg-ribbon-100/80 border border-champagne-300/70 transition">
+                    <i data-lucide="crown" class="w-4 h-4 mb-0.5"></i>
+                    <span class="text-[11px] font-bold">홈·가이드</span>
+                </button>
+                <button type="button" onclick="switchTab('feed')" data-nav="feed" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-ribbon-400 hover:text-ribbon-600 transition">
+                    <i data-lucide="play-circle" class="w-4 h-4 mb-0.5"></i>
+                    <span class="text-[11px] font-bold">영상·정보 공유</span>
+                </button>
+                <button type="button" onclick="switchTab('my')" data-nav="my" class="nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl text-ribbon-400 hover:text-ribbon-600 transition">
+                    <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i>
+                    <span class="text-[11px] font-bold">내 연습장</span>
+                    <span id="navBookmarkBadge" class="hidden absolute top-1.5 right-6 min-w-[16px] h-4 px-1 rounded-full bg-ribbon-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 4. 정보·영상 공유 작성 모달 -->
+    <div id="writeModal" class="hidden fixed inset-0 z-50 bg-ribbon-900/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-lg rounded-3xl bg-gradient-to-b from-white via-ribbon-50 to-champagne-50 border-2 border-champagne-300 p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-champagne-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">👑</span>
+                    <h3 class="text-base font-bold text-ribbon-800">리본스타 정보 · 사진 · 영상 공유하기</h3>
+                </div>
+                <button type="button" onclick="closeWriteModal()" class="p-1.5 rounded-full hover:bg-ribbon-100 text-ribbon-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="postForm" onsubmit="submitPost(event)" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ribbon-800 mb-1">카테고리 *</label>
+                        <select id="postCategory" class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs font-medium text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                            <option value="기초 스트레칭">기초 스트레칭</option>
+                            <option value="수구 기초">수구 기초</option>
+                            <option value="준비물·팁">준비물·팁</option>
+                            <option value="수업 일기">수업 일기</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ribbon-800 mb-1">작성자 이름 *</label>
+                        <input type="text" id="postAuthor" required placeholder="예: 강희선 선생님 / 7세 서아맘" 
+                            class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">제목 *</label>
+                    <input type="text" id="postTitle" required placeholder="예: 키가 쑥쑥 크는 고양이 기지개 스트레칭" 
+                        class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">사진 첨부하기 <span class="text-ribbon-400 font-normal">(선택 · 수업 모습, 동작 사진)</span></label>
+                    <div class="bg-white border border-dashed border-champagne-400 rounded-2xl p-3">
+                        <div id="postImagePreviewWrap" class="hidden relative mb-2.5 rounded-xl overflow-hidden border border-champagne-300 bg-ribbon-50">
+                            <img id="postImagePreview" src="" alt="첨부 사진 미리보기" class="w-full max-h-48 object-cover">
+                            <button type="button" onclick="clearPostImage()" class="absolute top-2 right-2 bg-ribbon-800/85 hover:bg-ribbon-900 text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                                <i data-lucide="x" class="w-3 h-3"></i> 삭제
+                            </button>
+                        </div>
+                        <label for="postImageInput" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-ribbon-50 hover:bg-ribbon-100/80 text-ribbon-700 text-xs font-bold cursor-pointer transition border border-champagne-200">
+                            <i data-lucide="image-plus" class="w-4 h-4 text-ribbon-500"></i>
+                            <span id="postImageLabel">기기에서 사진 선택하기</span>
+                        </label>
+                        <input type="file" id="postImageInput" accept="image/*" class="hidden" onchange="handlePostImageChange(event)">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">YouTube 영상 링크 <span class="text-ribbon-400 font-normal">(선택)</span></label>
+                    <div class="relative">
+                        <i data-lucide="video" class="w-4 h-4 text-ribbon-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="url" id="postVideoUrl" placeholder="https://www.youtube.com/watch?v=..." 
+                            class="w-full pl-9 pr-3 py-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">내용 및 연습 팁 *</label>
+                    <textarea id="postContent" required rows="4" placeholder="꿈나무 친구들과 학부모님께 도움이 될 동작 설명이나 연습 팁을 따뜻하게 적어주세요." 
+                        class="w-full p-3 bg-white border border-champagne-300 rounded-xl text-xs sm:text-sm text-ribbon-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-ribbon-300"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="closeWriteModal()" class="flex-1 py-3 rounded-2xl border border-champagne-300 bg-white text-xs font-semibold text-ribbon-700 hover:bg-ribbon-50 transition">취소</button>
+                    <button type="submit" id="submitPostBtn" class="princess-btn w-2/3 py-3 rounded-2xl text-white text-xs font-bold transition">모두에게 공유하기 ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. 알림 토스트 박스 -->
+    <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+        <div class="bg-gradient-to-r from-ribbon-700 to-ribbon-600 border border-champagne-300 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+            <span id="toastIcon">👑</span>
+            <span id="toastMessage">저장되었습니다!</span>
+        </div>
+    </div>
+
+    <!-- 6. 선생님 전용 비밀번호 입력 모달 -->
+    <div id="coachPinModal" class="hidden fixed inset-0 z-50 bg-ribbon-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-white via-ribbon-50 to-champagne-50 border-2 border-champagne-300 p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-champagne-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">🔐</span>
+                    <h3 class="text-sm font-bold text-ribbon-800">강희선 선생님 전용 수정 인증</h3>
+                </div>
+                <button type="button" onclick="closeCoachPinModal()" class="p-1 rounded-full hover:bg-ribbon-100 text-ribbon-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-ribbon-700/85 leading-relaxed mb-3">
+                대표 사진·수구 캐릭터 변경, 새 정보·영상 등록, 인스타그램 링크 수정은 <strong>선생님(나)</strong>만 할 수 있어요.<br>
+                <span class="text-[11px] text-champagne-600 font-semibold">(기본 비밀번호: 1234 · 아래에서 언제든 변경 가능)</span>
+            </p>
+            <form onsubmit="verifyCoachPin(event)" class="space-y-3">
+                <input type="password" id="coachPinInput" required placeholder="비밀번호 입력 (기본: 1234)"
+                    class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeCoachPinModal()" class="flex-1 py-2.5 rounded-xl border border-champagne-300 bg-white text-xs font-semibold text-ribbon-700">취소</button>
+                    <button type="submit" class="princess-btn flex-1 py-2.5 rounded-xl text-white text-xs font-bold">수정 모드 열기 👑</button>
+                </div>
+            </form>
+            <div class="mt-3 pt-3 border-t border-dashed border-champagne-200">
+                <p class="text-[11px] font-bold text-ribbon-700 mb-1.5">내 비밀번호 바꾸기</p>
+                <div class="flex items-center gap-1.5">
+                    <input type="text" id="newCoachPinInput" placeholder="새 비밀번호(4자리 이상)"
+                        class="flex-1 px-2.5 py-1.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none">
+                    <button type="button" onclick="changeCoachPin()" class="px-3 py-1.5 rounded-xl bg-champagne-100 hover:bg-champagne-200 text-ribbon-800 border border-champagne-300 text-[11px] font-bold">변경</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. 강희선 인스타그램 링크 설정 모달 -->
+    <div id="instaLinkModal" class="hidden fixed inset-0 z-50 bg-ribbon-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-white via-ribbon-50 to-champagne-50 border-2 border-champagne-300 p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-champagne-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">📸</span>
+                    <h3 class="text-sm font-bold text-ribbon-800">인스타그램 바로가기 주소 설정</h3>
+                </div>
+                <button type="button" onclick="closeInstagramLinkModal()" class="p-1 rounded-full hover:bg-ribbon-100 text-ribbon-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="saveInstagramLink(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">인스타그램 주소(URL) 또는 아이디</label>
+                    <input type="text" id="instaUrlInput" required placeholder="https://www.instagram.com/아이디/ 또는 @아이디"
+                        class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeInstagramLinkModal()" class="flex-1 py-2.5 rounded-xl border border-champagne-300 bg-white text-xs font-semibold text-ribbon-700">취소</button>
+                    <button type="submit" class="princess-btn flex-1 py-2.5 rounded-xl text-white text-xs font-bold">저장하기 ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. 메인 타이틀 & 인사말 수정 모달 -->
+    <div id="heroTextModal" class="hidden fixed inset-0 z-50 bg-ribbon-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-white via-ribbon-50 to-champagne-50 border-2 border-champagne-300 p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-champagne-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">✏️</span>
+                    <h3 class="text-sm font-bold text-ribbon-800">첫 화면 제목 · 인사말 수정</h3>
+                </div>
+                <button type="button" onclick="closeHeroTextModal()" class="p-1 rounded-full hover:bg-ribbon-100 text-ribbon-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="saveHeroText(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">첫째 줄 제목</label>
+                    <input type="text" id="heroLine1Input" required placeholder="리듬체조 강희선 선생님과 함께하는"
+                        class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">둘째 줄 강조 제목</label>
+                    <input type="text" id="heroLine2Input" required placeholder="재밌는 키가 쑥쑥 체조 시간"
+                        class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ribbon-800 mb-1">소개 인사말</label>
+                    <textarea id="heroDescInput" rows="3" required placeholder="바른 자세와 키 크는 스트레칭, 우아한 수구 동작까지 우리 아이 첫 리듬체조의 꿈을 함께 키워요."
+                        class="w-full p-2.5 bg-white border border-champagne-300 rounded-xl text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-300"></textarea>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeHeroTextModal()" class="flex-1 py-2.5 rounded-xl border border-champagne-300 bg-white text-xs font-semibold text-ribbon-700">취소</button>
+                    <button type="submit" class="princess-btn flex-1 py-2.5 rounded-xl text-white text-xs font-bold">적용하기 👑</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 스크립트: 클라우드 + 로컬 영구 저장 하이브리드 지원 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, onSnapshot, collection, arrayUnion, arrayRemove, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const stretchItems = [
+            { id: 'st1', title: '발등 포인(Pointe) & 무릎 펴기 20회', desc: '무릎 뒤 오금을 바닥에 붙이고 발끝까지 길게 늘려 우아한 다리 선 만들기', duration: '3분' },
+            { id: 'st2', title: '나비 자세 고관절 이완', desc: '양 발바닥을 붙이고 척추를 곧게 세운 채 무릎을 바닥으로 부드럽게 누르기', duration: '3분' },
+            { id: 'st3', title: '키 크는 고양이 기지개 & 코브라 자세', desc: '척추 마디마디를 길게 늘려 성장판을 자극하고 구부정한 어깨 펴기', duration: '3분' },
+            { id: 'st4', title: '앞뒤 다리 찢기 (스플릿) 좌·우 각 1분', desc: '골반이 틀어지지 않게 정면을 바라보며 호흡과 함께 천천히 내려가기', duration: '4분' },
+            { id: 'st5', title: '한 발 밸런스(파세) 20초 버티기', desc: '피봇(회전)의 기초! 배꼽을 등에 붙이고 정수리가 천장에 닿는 느낌으로 서기', duration: '2분' }
+        ];
+
+        const defaultApparatusImages = {
+            hoop: '1000088196.png',
+            ball: '1000088198.png',
+            clubs: '1000088197.png',
+            ribbon: '1000088195.png'
+        };
+
+        const apparatusData = {
+            hoop: {
+                name: '후프 (Hoop)',
+                ageTip: '추천 입문 시기: 6세 ~ 초등 저학년 (가장 먼저 친해지는 수구)',
+                summary: '다양한 회전, 굴리기, 통과하기 동작을 통해 공간 감각과 전신 협응력을 키워줍니다.',
+                tips: [
+                    '크기 선택: 후프를 바닥에 세웠을 때 아이의 골반 뼈(허리 아래) 높이에 오는 지름(65~75cm)이 적당해요.',
+                    '기초 동작: 허리·손목 돌리기, 팔을 펴고 앞으로 굴려 되돌아오게 하는 백롤(Back Roll) 연습!'
+                ]
+            },
+            ball: {
+                name: '볼 (Ball)',
+                ageTip: '추천 입문 시기: 전 연령 (부드러운 감각 훈련에 최고)',
+                summary: '공을 쥐지 않고 손바닥 위에 부드럽게 얹어 굴리고 튀기는 수구로, 우아한 표현력을 길러줍니다.',
+                tips: [
+                    '공 잡는 법: 손가락으로 꽉 움켜쥐면 안 돼요! 손바닥을 오목하게 펴서 공이 자연스럽게 안착하게 해요.',
+                    '기초 동작: 한 손에서 다른 손으로 팔을 타고 굴리기, 바운스(튕기기) 후 무릎 굽혀 부드럽게 받기.'
+                ]
+            },
+            clubs: {
+                name: '곤봉 (Clubs)',
+                ageTip: '추천 입문 시기: 초등 중학년 이상 (양손 협응력 발달 후)',
+                summary: '두 개의 곤봉을 양손에 쥐고 풍차 돌리기(밀스), 던지기, 두드리기를 하며 리듬과 집중력을 높입니다.',
+                tips: [
+                    '크기 선택: 팔을 쭉 뻗어 곤봉 머리를 잡았을 때 끝이 팔꿈치와 어깨 사이에 오는 길이(36~41cm)가 좋아요.',
+                    '기초 동작: 손목 힘으로 작은 원 그리기(소원)와 양손 번갈아 풍차 돌리기 기초.'
+                ]
+            },
+            ribbon: {
+                name: '리본 (Ribbon)',
+                ageTip: '추천 입문 시기: 기초 스냅 훈련 후 (꿈나무들의 인기 1위 수구!)',
+                summary: '긴 공단 리본으로 공중에 뱀 모양(스네이크)과 나선형(스파이럴) 그림을 그리는 리듬체조의 꽃이에요.',
+                tips: [
+                    '길이 팁: 유소년 입문용은 4m 리본을 사용하며, 리본 끝이 바닥에 끌리지 않도록 손목을 계속 움직여야 해요.',
+                    '기초 동작: 팔 전체가 아닌 손목 스냅으로 촘촘한 뱀 모양(스네이크)과 동그란 회오리(스파이럴) 그리기.'
+                ]
+            }
+        };
+
+        const seedPostsData = [
+            {
+                category: '기초 스트레칭',
+                title: '[강희선 선생님 특강] 키가 쑥쑥 크는 고양이 기지개 & 발등 포인 루틴',
+                author: '강희선 선생님',
+                createdAtMs: Date.now() - 3600000,
+                content: '사랑하는 리본스타 꿈나무 친구들! 수업 전에 집에서도 부모님과 함께 할 수 있는 키 성장 스트레칭이에요. 네 발 기기 자세에서 숨을 내쉬며 등을 둥글게 말았다가, 척추를 길게 늘려 고양이 기지개를 쭉~ 켜주세요. 마지막엔 무릎을 펴고 발끝 포인 10초 유지하는 것 잊지 마세요!',
+                imageUrl: '',
+                videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
+                likes: 34,
+                likedBy: [],
+                comments: [
+                    { author: '7세 지아맘', text: '선생님 알려주신 대로 자기 전에 같이 했더니 아이가 너무 즐거워해요 💕' },
+                    { author: '꿈나무 채원', text: '강희선 선생님 다음 수업도 기대돼요!' }
+                ]
+            },
+            {
+                category: '수구 기초',
+                title: '리본 입문 1단계! 손목 스냅으로 예쁜 뱀 모양(스네이크) 그리기',
+                author: '강희선 선생님',
+                createdAtMs: Date.now() - 14400000,
+                content: '리본 스틱을 잡을 때는 검지손가락을 스틱 위에 살짝 얹어주세요. 팔 전체를 크게 흔들면 리본이 바닥에 닿아 꼬이기 쉬워요. 팔꿈치를 고정하고 손목만 위아래로 톡톡 흔들어 촘촘한 물결 무늬를 만들어 보세요!',
+                imageUrl: '',
+                videoUrl: '',
+                likes: 28,
+                likedBy: [],
+                comments: [
+                    { author: '초2 하린맘', text: '검지손가락 위치가 핵심이었군요! 집에서 연습해볼게요.' }
+                ]
+            },
+            {
+                category: '준비물·팁',
+                title: '우리 아이 첫 하프 슈즈 & 연습복 사이즈 고르는 꿀팁',
+                author: '강희선 선생님',
+                createdAtMs: Date.now() - 86400000,
+                content: '하프 슈즈는 발에 딱 맞게 신어야 피봇(회전)할 때 벗겨지지 않아요. 평소 운동화 사이즈보다 한 치수 작거나 정사이즈를 선택해 주세요. 밴드 부분이 너무 조인다면 손으로 살짝 늘려준 뒤 신으면 편안합니다.',
+                imageUrl: '',
+                videoUrl: '',
+                likes: 41,
+                likedBy: [],
+                comments: []
+            }
+        ];
+
+        // 외부 배포 사이트(Netlify Drop 등)에서도 안전하게 동작하는 저장소 헬퍼
+        function getSavedData(key, fallback) {
+            try {
+                const item = localStorage.getItem('ribbonstar_' + key);
+                if (item !== null) return JSON.parse(item);
+            } catch (e) {}
+            try {
+                const raw = window.name ? JSON.parse(window.name) : {};
+                return raw[key] !== undefined ? raw[key] : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        function setSavedData(key, val) {
+            try {
+                localStorage.setItem('ribbonstar_' + key, JSON.stringify(val));
+            } catch (e) {}
+            try {
+                const raw = window.name ? JSON.parse(window.name) : {};
+                raw[key] = val;
+                window.name = JSON.stringify(raw);
+            } catch (e) {}
+        }
+
+        let state = {
+            user: null,
+            userId: null,
+            isCloudReady: false,
+            isCoachUnlocked: false,
+            coachPin: getSavedData('rg_coach_pin', '1234'),
+            instagramUrl: getSavedData('rg_insta_url', 'https://www.instagram.com/'),
+            activeTab: 'guide',
+            selectedCategory: '전체',
+            searchQuery: '',
+            selectedApparatus: 'hoop',
+            heroLine1: getSavedData('rg_hero_l1', '리듬체조 강희선 선생님과 함께하는'),
+            heroLine2: getSavedData('rg_hero_l2', '재밌는 키가 쑥쑥 체조 시간'),
+            heroDesc: getSavedData('rg_hero_desc', '바른 자세와 키 크는 스트레칭, 우아한 수구 동작까지\n우리 아이 첫 리듬체조의 꿈을 함께 키워요.'),
+            sharedHeroPhoto: getSavedData('rg_hero_photo', ''),
+            sharedApparatusIcons: getSavedData('rg_app_icons', {}),
+            draftPostImage: '',
+            posts: [],
+            bookmarkedIds: getSavedData('rg_bookmarks', ['seed-0']),
+            completedStretches: getSavedData('rg_stretches', []),
+            diaryNotes: getSavedData('rg_diaries', [])
+        };
+
+        function persistOfflineState() {
+            setSavedData('rg_insta_url', state.instagramUrl);
+            setSavedData('rg_hero_l1', state.heroLine1);
+            setSavedData('rg_hero_l2', state.heroLine2);
+            setSavedData('rg_hero_desc', state.heroDesc);
+            setSavedData('rg_hero_photo', state.sharedHeroPhoto);
+            setSavedData('rg_app_icons', state.sharedApparatusIcons);
+            if (!state.isCloudReady) {
+                setSavedData('rg_posts', state.posts);
+            }
+        }
+
+        function renderHeroText() {
+            const titleEl = document.getElementById('heroMainTitle');
+            const descEl = document.getElementById('heroSubDesc');
+            if (titleEl) {
+                titleEl.innerHTML = `${state.heroLine1}<br><span class="text-ribbon-600">${state.heroLine2}</span>`;
+            }
+            if (descEl) {
+                descEl.innerHTML = state.heroDesc.replace(/\n/g, '<br>');
+            }
+        }
+
+        window.openHeroTextModal = function() {
+            ensureCoachPermission(() => {
+                document.getElementById('heroLine1Input').value = state.heroLine1;
+                document.getElementById('heroLine2Input').value = state.heroLine2;
+                document.getElementById('heroDescInput').value = state.heroDesc;
+                document.getElementById('heroTextModal').classList.remove('hidden');
+            });
+        };
+
+        window.closeHeroTextModal = function() {
+            document.getElementById('heroTextModal').classList.add('hidden');
+        };
+
+        window.saveHeroText = async function(event) {
+            event.preventDefault();
+            ensureCoachPermission(async () => {
+                state.heroLine1 = document.getElementById('heroLine1Input').value.trim();
+                state.heroLine2 = document.getElementById('heroLine2Input').value.trim();
+                state.heroDesc = document.getElementById('heroDescInput').value.trim();
+                persistOfflineState();
+                renderHeroText();
+                closeHeroTextModal();
+
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, {
+                        heroLine1: state.heroLine1,
+                        heroLine2: state.heroLine2,
+                        heroDesc: state.heroDesc
+                    }, { merge: true });
+                }
+                showToast('첫 화면 제목과 인사말이 수정되었어요!', '👑');
+            });
+        };
+
+        window.jumpToApparatus = function(key) {
+            selectApparatus(key);
+            const target = document.getElementById('apparatusSelector');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        };
+
+        function updateCoachModeUI() {
+            const btn = document.getElementById('coachModeBtn');
+            const label = document.getElementById('coachModeLabel');
+            const icon = document.getElementById('coachModeIcon');
+            if (!btn || !label || !icon) return;
+
+            if (state.isCoachUnlocked) {
+                btn.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-champagne-100 hover:bg-champagne-200 text-ribbon-800 border border-champagne-400 text-[11px] font-bold transition active:scale-95';
+                label.textContent = '수정가능';
+                icon.setAttribute('data-lucide', 'unlock');
+            } else {
+                btn.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ribbon-50 hover:bg-ribbon-100 text-ribbon-700 border border-champagne-300 text-[11px] font-bold transition active:scale-95';
+                label.textContent = '잠금';
+                icon.setAttribute('data-lucide', 'lock');
+            }
+            lucide.createIcons();
+        }
+
+        function ensureCoachPermission(onAllowed) {
+            if (state.isCoachUnlocked) {
+                onAllowed();
+                return;
+            }
+            window._pendingCoachAction = onAllowed;
+            document.getElementById('coachPinInput').value = '';
+            document.getElementById('coachPinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('coachPinInput').focus(), 60);
+        }
+
+        window.toggleCoachMode = function() {
+            if (state.isCoachUnlocked) {
+                state.isCoachUnlocked = false;
+                updateCoachModeUI();
+                showToast('선생님 수정 모드가 다시 잠겼어요.', '🔒');
+            } else {
+                window._pendingCoachAction = () => {
+                    showToast('선생님 수정 모드가 열렸어요! 모든 기능을 수정할 수 있습니다.', '👑');
+                };
+                document.getElementById('coachPinInput').value = '';
+                document.getElementById('coachPinModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('coachPinInput').focus(), 60);
+            }
+        };
+
+        window.closeCoachPinModal = function() {
+            window._pendingCoachAction = null;
+            document.getElementById('coachPinModal').classList.add('hidden');
+        };
+
+        window.verifyCoachPin = function(event) {
+            event.preventDefault();
+            const pin = document.getElementById('coachPinInput').value.trim();
+            if (pin === state.coachPin) {
+                state.isCoachUnlocked = true;
+                updateCoachModeUI();
+                const action = window._pendingCoachAction;
+                document.getElementById('coachPinModal').classList.add('hidden');
+                window._pendingCoachAction = null;
+                if (typeof action === 'function') action();
+            } else {
+                showToast('비밀번호가 일치하지 않아요. (기본: 1234)', '⚠️');
+            }
+        };
+
+        window.changeCoachPin = function() {
+            const newPinInput = document.getElementById('newCoachPinInput');
+            const newPin = newPinInput.value.trim();
+            if (newPin.length < 4) {
+                showToast('비밀번호는 4자리 이상으로 입력해 주세요.', '⚠️');
+                return;
+            }
+            state.coachPin = newPin;
+            setSavedData('rg_coach_pin', newPin);
+            newPinInput.value = '';
+            showToast('선생님 전용 비밀번호가 변경되었어요!', '🔐');
+        };
+
+        function normalizeInstagramUrl(raw) {
+            const trimmed = (raw || '').trim();
+            if (!trimmed) return 'https://www.instagram.com/';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            const handle = trimmed.replace(/^@/, '');
+            return `https://www.instagram.com/${handle}/`;
+        }
+
+        function renderInstagramLink() {
+            const linkEl = document.getElementById('coachInstagramLink');
+            const labelEl = document.getElementById('coachInstagramLabel');
+            if (!linkEl) return;
+            const url = normalizeInstagramUrl(state.instagramUrl);
+            linkEl.href = url;
+            const match = url.match(/instagram\.com\/([^\/\?#]+)/i);
+            if (match && match[1] && match[1].toLowerCase() !== 'p' && match[1].toLowerCase() !== 'reel') {
+                labelEl.textContent = `강희선 인스타그램 (@${match[1]})`;
+            } else {
+                labelEl.textContent = '강희선 선생님 인스타그램 바로가기';
+            }
+        }
+
+        window.openInstagramLinkModal = function() {
+            ensureCoachPermission(() => {
+                document.getElementById('instaUrlInput').value = state.instagramUrl || 'https://www.instagram.com/';
+                document.getElementById('instaLinkModal').classList.remove('hidden');
+            });
+        };
+
+        window.closeInstagramLinkModal = function() {
+            document.getElementById('instaLinkModal').classList.add('hidden');
+        };
+
+        window.saveInstagramLink = async function(event) {
+            event.preventDefault();
+            ensureCoachPermission(async () => {
+                const raw = document.getElementById('instaUrlInput').value.trim();
+                const finalUrl = normalizeInstagramUrl(raw);
+                state.instagramUrl = finalUrl;
+                persistOfflineState();
+                renderInstagramLink();
+                closeInstagramLinkModal();
+
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, { instagramUrl: finalUrl }, { merge: true });
+                }
+                showToast('강희선 선생님 인스타그램 링크가 저장되었어요!', '📸');
+            });
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ribbonstar-royal-app';
+        let db = null;
+        let auth = null;
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    enableOfflineFallback();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                state.user = auth.currentUser;
+                state.userId = auth.currentUser?.uid || crypto.randomUUID();
+                state.isCloudReady = true;
+
+                await ensureSeedPosts();
+                subscribeSharedSettings();
+                subscribeSharedPosts();
+            } catch (err) {
+                enableOfflineFallback();
+            }
+        }
+
+        function enableOfflineFallback() {
+            state.isCloudReady = false;
+            state.userId = 'guest-' + Math.random().toString(36).slice(2, 8);
+            const savedPosts = getSavedData('rg_posts', null);
+            if (Array.isArray(savedPosts) && savedPosts.length > 0) {
+                state.posts = savedPosts;
+            } else {
+                state.posts = seedPostsData.map((p, idx) => ({ id: `seed-${idx}`, ...p }));
+                setSavedData('rg_posts', state.posts);
+            }
+            renderFeed();
+            renderMyPractice();
+        }
+
+        async function ensureSeedPosts() {
+            if (!state.user || !db) return;
+            const flagRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'initialized');
+            const flagSnap = await getDoc(flagRef);
+            if (!flagSnap.exists()) {
+                await setDoc(flagRef, { seeded: true, createdAt: Date.now() });
+                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts');
+                for (const item of seedPostsData) {
+                    await addDoc(postsCol, item);
+                }
+            }
+        }
+
+        function subscribeSharedSettings() {
+            if (!state.user || !db) return;
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+            onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    state.sharedHeroPhoto = data.heroPhoto || '';
+                    state.sharedApparatusIcons = data.apparatusIcons || {};
+                    if (data.instagramUrl) state.instagramUrl = data.instagramUrl;
+                    if (data.heroLine1) state.heroLine1 = data.heroLine1;
+                    if (data.heroLine2) state.heroLine2 = data.heroLine2;
+                    if (data.heroDesc) state.heroDesc = data.heroDesc;
+                    renderHeroText();
+                    renderInstagramLink();
+                    renderHeroPhoto();
+                    refreshApparatusThumbnails();
+                    selectApparatus(state.selectedApparatus);
+                }
+            });
+        }
+
+        function subscribeSharedPosts() {
+            if (!state.user || !db) return;
+            const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts');
+            onSnapshot(postsCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                state.posts = list;
+                renderFeed();
+                renderMyPractice();
+            });
+        }
+
+        function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.triggerHeroPhotoUpload = function() {
+            ensureCoachPermission(() => {
+                document.getElementById('heroPhotoInput').click();
+            });
+        };
+
+        window.handleHeroPhotoChange = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 640, 0.8);
+                state.sharedHeroPhoto = dataUrl;
+                persistOfflineState();
+                renderHeroPhoto();
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, { heroPhoto: dataUrl }, { merge: true });
+                }
+                showToast('왕실 액자 대표 사진이 저장되었어요!', '👑');
+            } catch (err) {
+                showToast('사진을 불러오는 중 문제가 발생했어요.', '⚠️');
+            }
+            event.target.value = '';
+        };
+
+        window.resetHeroPhoto = async function(event) {
+            if (event) event.stopPropagation();
+            ensureCoachPermission(async () => {
+                state.sharedHeroPhoto = '';
+                persistOfflineState();
+                renderHeroPhoto();
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, { heroPhoto: '' }, { merge: true });
+                }
+                showToast('강희선 선생님 기본 3D 캐릭터로 복원되었어요.', '🎀');
+            });
+        };
+
+        function renderHeroPhoto() {
+            const imgEl = document.getElementById('heroCustomPhoto');
+            const resetBtn = document.getElementById('resetHeroPhotoBtn');
+            const btnLabel = document.getElementById('heroPhotoBtnLabel');
+
+            if (state.sharedHeroPhoto) {
+                delete imgEl.dataset.fallbackApplied;
+                imgEl.src = state.sharedHeroPhoto;
+                resetBtn.classList.remove('hidden');
+                btnLabel.textContent = '대표 사진 교체하기';
+            } else {
+                delete imgEl.dataset.fallbackApplied;
+                imgEl.src = defaultApparatusImages.ribbon;
+                resetBtn.classList.add('hidden');
+                btnLabel.textContent = '대표 사진 변경하기';
+            }
+        }
+
+        window.triggerApparatusIconUpload = function(key) {
+            ensureCoachPermission(() => {
+                state.selectedApparatus = key;
+                document.getElementById('apparatusIconInput').click();
+            });
+        };
+
+        window.handleApparatusIconChange = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const key = state.selectedApparatus;
+            try {
+                const dataUrl = await compressImageFile(file, 420, 0.82);
+                state.sharedApparatusIcons[key] = dataUrl;
+                persistOfflineState();
+                refreshApparatusThumbnails();
+                selectApparatus(key);
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, { apparatusIcons: state.sharedApparatusIcons }, { merge: true });
+                }
+                showToast(`${apparatusData[key].name} 아이콘이 변경되었어요!`, '👑');
+            } catch (err) {
+                showToast('아이콘 이미지를 불러오는 중 문제가 발생했어요.', '⚠️');
+            }
+            event.target.value = '';
+        };
+
+        window.resetApparatusIcon = async function(key) {
+            ensureCoachPermission(async () => {
+                delete state.sharedApparatusIcons[key];
+                persistOfflineState();
+                refreshApparatusThumbnails();
+                selectApparatus(key);
+                if (state.isCloudReady && state.user && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_meta', 'royal_settings');
+                    await setDoc(settingsRef, { apparatusIcons: state.sharedApparatusIcons }, { merge: true });
+                }
+                showToast('강희선 선생님 3D 캐릭터 아이콘으로 복원되었어요.', '🎀');
+            });
+        };
+
+        window.handlePostImageChange = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 760, 0.78);
+                state.draftPostImage = dataUrl;
+                document.getElementById('postImagePreview').src = dataUrl;
+                document.getElementById('postImagePreviewWrap').classList.remove('hidden');
+                document.getElementById('postImageLabel').textContent = '다른 사진으로 변경하기';
+            } catch (err) {
+                showToast('사진 첨부에 실패했어요. 다시 시도해 주세요.', '⚠️');
+            }
+            event.target.value = '';
+        };
+
+        window.clearPostImage = function() {
+            state.draftPostImage = '';
+            document.getElementById('postImagePreview').src = '';
+            document.getElementById('postImagePreviewWrap').classList.add('hidden');
+            document.getElementById('postImageLabel').textContent = '기기에서 사진 선택하기';
+        };
+
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function formatRelativeTime(ms) {
+            if (!ms) return '방금 전';
+            const diff = Math.floor((Date.now() - ms) / 1000);
+            if (diff < 60) return '방금 전';
+            if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
+            return new Date(ms).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' });
+        }
+
+        let toastTimer;
+        window.showToast = function(msg, icon = '✨') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', '-translate-y-2');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        };
+
+        window.copyInviteLink = function() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('초대 링크가 복사되었어요! 학부모·친구들에게 공유해 보세요.', '💌');
+            } catch (e) {
+                showToast('상단 주소창의 링크를 복사해 공유해 주세요!', '👑');
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        window.switchTab = function(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.dataset.nav === tabName;
+                if (isTarget) {
+                    btn.classList.add('active', 'text-ribbon-600', 'bg-ribbon-100/80', 'border', 'border-champagne-300/70');
+                    btn.classList.remove('text-ribbon-400');
+                } else {
+                    btn.classList.remove('active', 'text-ribbon-600', 'bg-ribbon-100/80', 'border', 'border-champagne-300/70');
+                    btn.classList.add('text-ribbon-400');
+                }
+            });
+
+            if (tabName === 'feed') renderFeed();
+            if (tabName === 'my') renderMyPractice();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.setCategory = function(cat) {
+            state.selectedCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition princess-btn text-white';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition bg-white/90 border border-champagne-200 text-ribbon-700 hover:bg-ribbon-100';
+                }
+            });
+
+            if (cat !== '전체' && state.activeTab === 'guide') {
+                switchTab('feed');
+            } else {
+                renderFeed();
+                renderMyPractice();
+            }
+        };
+
+        window.handleSearch = function() {
+            const input = document.getElementById('searchInput');
+            state.searchQuery = input.value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (state.searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+                if (state.activeTab === 'guide') {
+                    switchTab('feed');
+                }
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderFeed();
+        };
+
+        window.clearSearch = function() {
+            document.getElementById('searchInput').value = '';
+            state.searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderFeed();
+        };
+
+        function renderStretchChecklist() {
+            const container = document.getElementById('stretchChecklistContainer');
+            const total = stretchItems.length;
+            const doneCount = state.completedStretches.length;
+
+            document.getElementById('stretchProgressBadge').textContent = `${doneCount} / ${total} 완료`;
+            document.getElementById('stretchProgressBar').style.width = `${(doneCount / total) * 100}%`;
+
+            container.innerHTML = stretchItems.map(item => {
+                const isDone = state.completedStretches.includes(item.id);
+                return `
+                    <div onclick="toggleStretch('${item.id}')" 
+                        class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition select-none ${isDone ? 'bg-champagne-50/90 border-champagne-400' : 'bg-white/95 border-champagne-200 hover:border-ribbon-300'}">
+                        <div class="mt-0.5 w-5 h-5 rounded-lg flex items-center justify-center shrink-0 transition ${isDone ? 'royal-gold-gradient text-white shadow-xs' : 'border-2 border-champagne-300 bg-white'}">
+                            ${isDone ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-xs sm:text-sm font-bold ${isDone ? 'line-through text-ribbon-400' : 'text-ribbon-800'}">${item.title}</h4>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-ribbon-50 border border-champagne-200 text-ribbon-700 shrink-0">${item.duration}</span>
+                            </div>
+                            <p class="text-[11px] text-ribbon-700/80 mt-0.5 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleStretch = function(id) {
+            const idx = state.completedStretches.indexOf(id);
+            if (idx > -1) {
+                state.completedStretches.splice(idx, 1);
+            } else {
+                state.completedStretches.push(id);
+                if (state.completedStretches.length === stretchItems.length) {
+                    showToast('와아! 오늘의 키 성장 스트레칭을 모두 완료했어요!', '👑');
+                }
+            }
+            setSavedData('rg_stretches', state.completedStretches);
+            renderStretchChecklist();
+            if (state.activeTab === 'my') renderMyPractice();
+        };
+
+        window.resetStretchChecklist = function() {
+            state.completedStretches = [];
+            setSavedData('rg_stretches', []);
+            renderStretchChecklist();
+            renderMyPractice();
+            showToast('스트레칭 체크리스트가 초기화되었습니다.', '✨');
+        };
+
+        function refreshApparatusThumbnails() {
+            ['hoop', 'ball', 'clubs', 'ribbon'].forEach(key => {
+                const img = document.getElementById(`app-thumb-${key}`);
+                const miniImg = document.getElementById(`hero-mini-${key}`);
+                const targetSrc = state.sharedApparatusIcons[key] || defaultApparatusImages[key];
+                if (img) {
+                    delete img.dataset.fallbackApplied;
+                    img.src = targetSrc;
+                }
+                if (miniImg) {
+                    delete miniImg.dataset.fallbackApplied;
+                    miniImg.src = targetSrc;
+                }
+            });
+        }
+
+        window.selectApparatus = function(key) {
+            if (!apparatusData[key]) key = 'hoop';
+            state.selectedApparatus = key;
+            document.querySelectorAll('.app-btn').forEach(btn => {
+                const thumbWrap = btn.querySelector('div');
+                if (btn.dataset.app === key) {
+                    btn.className = 'app-btn active flex flex-col items-center py-2.5 px-1.5 rounded-2xl border-2 border-champagne-400 bg-gradient-to-b from-ribbon-100 to-champagne-100 text-ribbon-800 shadow-xs transition';
+                    if (thumbWrap) thumbWrap.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-champagne-400 bg-white shadow-xs mb-1.5';
+                } else {
+                    btn.className = 'app-btn flex flex-col items-center py-2.5 px-1.5 rounded-2xl border border-champagne-200 bg-white/90 text-ribbon-700 hover:bg-ribbon-50 transition';
+                    if (thumbWrap) thumbWrap.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-champagne-300 bg-white shadow-xs mb-1.5';
+                }
+            });
+
+            const info = apparatusData[key];
+            const customUrl = state.sharedApparatusIcons[key];
+            const displayUrl = customUrl || defaultApparatusImages[key];
+
+            document.getElementById('apparatusDetailCard').innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center gap-3.5 mb-3">
+                    <div class="relative shrink-0">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 royal-gold-gradient shadow-md overflow-hidden">
+                            <img src="${displayUrl}" alt="${info.name} 강희선 선생님 시범" class="w-full h-full rounded-full object-cover bg-white border border-white" onerror="handleImageFallback(this, '${key}')">
+                        </div>
+                        <button type="button" onclick="triggerApparatusIconUpload('${key}')" title="아이콘 사진 변경"
+                            class="absolute -bottom-1 right-0 bg-white hover:bg-ribbon-50 text-ribbon-700 border border-champagne-400 rounded-full px-2.5 py-0.5 text-[10px] font-bold shadow-xs transition">
+                            📷 변경
+                        </button>
+                    </div>
+                    <div class="flex-1 text-center sm:text-left">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1.5">
+                            <h4 class="text-sm sm:text-base font-bold text-ribbon-800 flex items-center gap-1"><span>👑</span> ${info.name}</h4>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-ribbon-700 border border-champagne-300">${info.ageTip}</span>
+                        </div>
+                        <p class="text-xs text-ribbon-800/90 leading-relaxed">${info.summary}</p>
+                        ${customUrl ? `
+                            <button type="button" onclick="resetApparatusIcon('${key}')" class="mt-1.5 text-[11px] text-ribbon-500 hover:underline font-medium">
+                                ↺ 선생님 3D 캐릭터로 되돌리기
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+                <div class="space-y-1.5 bg-white/95 rounded-xl p-3 border border-champagne-200">
+                    ${info.tips.map(t => `
+                        <div class="flex items-start gap-1.5 text-[11px] text-ribbon-800">
+                            <span class="text-champagne-500 font-bold">✦</span>
+                            <span>${t}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        };
+
+        function createPostCardHTML(post) {
+            const catColors = {
+                '기초 스트레칭': 'bg-ribbon-100 text-ribbon-700 border border-champagne-300',
+                '수구 기초': 'bg-champagne-100 text-ribbon-700 border border-champagne-400',
+                '준비물·팁': 'bg-lavender-100 text-lavender-500 border border-champagne-300',
+                '수업 일기': 'bg-rose-100 text-rose-700 border border-champagne-300'
+            };
+            const badgeClass = catColors[post.category] || 'bg-ribbon-50 text-ribbon-700 border border-champagne-200';
+            const isLiked = Array.isArray(post.likedBy) && post.likedBy.includes(state.userId);
+            const isBookmarked = state.bookmarkedIds.includes(post.id);
+            const comments = Array.isArray(post.comments) ? post.comments : [];
+
+            const imageBlock = post.imageUrl ? `
+                <div class="mt-3 rounded-2xl overflow-hidden border-2 border-champagne-300/90 bg-ribbon-50 shadow-xs">
+                    <img src="${post.imageUrl}" alt="${post.title}" class="w-full max-h-80 object-cover">
+                </div>
+            ` : '';
+
+            let videoBlock = '';
+            if (post.videoUrl) {
+                const ytId = extractYouTubeId(post.videoUrl);
+                if (ytId) {
+                    videoBlock = `
+                        <div class="mt-3 rounded-2xl overflow-hidden border-2 border-champagne-300 bg-black shadow-sm">
+                            <div class="aspect-video w-full">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="${post.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    videoBlock = `
+                        <a href="${post.videoUrl}" target="_blank" rel="noopener noreferrer" 
+                            class="mt-3 block group relative overflow-hidden rounded-2xl bg-gradient-to-r from-ribbon-700 via-ribbon-600 to-ribbon-800 border-2 border-champagne-300 p-3.5 text-white hover:shadow-lg transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl royal-gold-gradient group-hover:scale-105 transition flex items-center justify-center shrink-0 shadow-md border border-white/50">
+                                    <svg class="w-5 h-5 text-white fill-white ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="text-[10px] font-bold text-champagne-200 uppercase tracking-wider">✨ 연습 참고 영상 보기</span>
+                                    <p class="text-xs font-bold truncate text-white mt-0.5">${post.title}</p>
+                                    <p class="text-[10px] text-ribbon-200 truncate mt-0.5">${post.videoUrl}</p>
+                                </div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-champagne-200 shrink-0"></i>
+                            </div>
+                        </a>
+                    `;
+                }
+            }
+
+            return `
+                <article class="royal-card rounded-3xl p-5 hover:border-champagne-400 transition">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${badgeClass}">${post.category}</span>
+                        <div class="flex items-center gap-1.5 text-[11px] text-ribbon-600">
+                            <span class="font-bold text-ribbon-800">${post.author}</span>
+                            <span class="text-champagne-400">✦</span>
+                            <span>${formatRelativeTime(post.createdAtMs)}</span>
+                            ${post.id && !post.id.startsWith('seed-') ? `
+                                <button type="button" onclick="deleteSharedPost('${post.id}')" title="게시글 삭제 (선생님 전용)"
+                                    class="ml-1 text-[10px] text-ribbon-400 hover:text-ribbon-700 font-bold underline">삭제</button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <h3 class="text-sm sm:text-base font-bold text-ribbon-800 mb-1.5 leading-snug">${post.title}</h3>
+                    <p class="text-xs sm:text-sm text-ribbon-800/85 leading-relaxed whitespace-pre-line">${post.content}</p>
+
+                    ${imageBlock}
+                    ${videoBlock}
+
+                    <div class="flex items-center justify-between pt-3.5 mt-3.5 border-t border-champagne-200/80">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleLike('${post.id}')" 
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ${isLiked ? 'princess-btn text-white' : 'bg-white border border-champagne-200 text-ribbon-600 hover:bg-ribbon-50'}">
+                                <svg class="w-3.5 h-3.5 ${isLiked ? 'fill-white text-white' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                <span>응원 ${post.likes || 0}</span>
+                            </button>
+                            <button type="button" onclick="focusCommentInput('${post.id}')" 
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-champagne-200 hover:bg-ribbon-50 text-ribbon-700 text-xs font-medium transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-ribbon-400"></i>
+                                <span>댓글 ${comments.length}</span>
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="toggleBookmark('${post.id}')" 
+                            class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition ${isBookmarked ? 'bg-champagne-100 text-ribbon-800 border border-champagne-400' : 'bg-white border border-champagne-200 text-ribbon-600 hover:bg-champagne-50'}">
+                            <svg class="w-3.5 h-3.5 ${isBookmarked ? 'fill-champagne-400 text-champagne-500' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                            <span>${isBookmarked ? '보석함 저장됨' : '저장'}</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-dashed border-champagne-300/80 space-y-2.5">
+                        ${comments.length > 0 ? `
+                            <div class="space-y-1.5">
+                                ${comments.map(c => `
+                                    <div class="bg-white/95 border border-champagne-200/80 rounded-xl px-3 py-2 text-xs">
+                                        <span class="font-bold text-ribbon-700 mr-1.5">👑 ${c.author}</span>
+                                        <span class="text-ribbon-800/90">${c.text}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        <form onsubmit="addComment(event, '${post.id}')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                            <input type="text" id="comment-author-${post.id}" placeholder="이름(예: 서아맘)" 
+                                class="sm:w-28 bg-white border border-champagne-300 rounded-xl px-2.5 py-2 text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-200">
+                            <div class="flex items-center gap-1.5 flex-1">
+                                <input type="text" id="comment-input-${post.id}" placeholder="따뜻한 응원이나 질문을 남겨주세요..." 
+                                    class="flex-1 bg-white border border-champagne-300 rounded-xl px-3 py-2 text-xs text-ribbon-800 focus:outline-none focus:ring-2 focus:ring-ribbon-200">
+                                <button type="submit" class="princess-btn px-3.5 py-2 text-white text-xs font-bold rounded-xl shrink-0 transition">등록</button>
+                            </div>
+                        </form>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            const sortSelect = document.getElementById('sortSelect');
+            const sortType = sortSelect ? sortSelect.value : 'latest';
+
+            let filtered = state.posts.filter(post => {
+                const matchCat = state.selectedCategory === '전체' || post.category === state.selectedCategory;
+                const q = state.searchQuery;
+                const matchQuery = !q || 
+                    (post.title && post.title.toLowerCase().includes(q)) || 
+                    (post.content && post.content.toLowerCase().includes(q)) || 
+                    (post.author && post.author.toLowerCase().includes(q)) ||
+                    (post.category && post.category.toLowerCase().includes(q));
+                return matchCat && matchQuery;
+            });
+
+            if (sortType === 'likes') {
+                filtered = [...filtered].sort((a, b) => (b.likes || 0) - (a.likes || 0));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="royal-card text-center py-12 rounded-3xl">
+                        <div class="text-3xl mb-2">👑</div>
+                        <p class="text-sm font-bold text-ribbon-800">조건에 맞는 정보가 아직 없어요</p>
+                        <p class="text-xs text-ribbon-600 mt-1 mb-4">첫 번째로 유용한 리듬체조 팁과 사진을 모두에게 공유해 보실래요?</p>
+                        <button type="button" onclick="openWriteModal()" class="princess-btn px-4 py-2 text-white text-xs font-bold rounded-full">새 글 작성하기 ✨</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filtered.map(createPostCardHTML).join('');
+            }
+            lucide.createIcons();
+            updateBookmarkBadge();
+        }
+
+        function renderMyPractice() {
+            const bookmarkedPosts = state.posts.filter(p => state.bookmarkedIds.includes(p.id));
+            document.getElementById('myStretchStat').textContent = `${state.completedStretches.length} / ${stretchItems.length} 완료`;
+            document.getElementById('myBookmarkStat').textContent = `${bookmarkedPosts.length}개`;
+
+            const myStretchList = document.getElementById('myStretchList');
+            myStretchList.innerHTML = stretchItems.map(item => {
+                const isDone = state.completedStretches.includes(item.id);
+                return `
+                    <div onclick="toggleStretch('${item.id}')" class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/90 border border-champagne-200/70 hover:bg-ribbon-50 cursor-pointer transition">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] ${isDone ? 'royal-gold-gradient text-white' : 'border border-champagne-300 bg-white'}">
+                                ${isDone ? '✓' : ''}
+                            </span>
+                            <span class="text-xs ${isDone ? 'line-through text-ribbon-400' : 'text-ribbon-800 font-medium'}">${item.title}</span>
+                        </div>
+                        <span class="text-[10px] text-ribbon-600">${item.duration}</span>
+                    </div>
+                `;
+            }).join('');
+
+            renderDiaryList();
+
+            const bookmarkedContainer = document.getElementById('bookmarkedContainer');
+            if (bookmarkedPosts.length === 0) {
+                bookmarkedContainer.innerHTML = `
+                    <div class="royal-card text-center py-10 rounded-3xl">
+                        <p class="text-xs font-bold text-ribbon-800">아직 보석함에 저장한 정보나 영상이 없어요</p>
+                        <p class="text-[11px] text-ribbon-600 mt-1 mb-3">피드에서 마음에 드는 동작 팁의 '저장' 버튼을 눌러보세요!</p>
+                        <button type="button" onclick="switchTab('feed')" class="princess-btn px-4 py-2 text-white text-xs font-bold rounded-full">피드 둘러보기</button>
+                    </div>
+                `;
+            } else {
+                bookmarkedContainer.innerHTML = bookmarkedPosts.map(createPostCardHTML).join('');
+            }
+            lucide.createIcons();
+            updateBookmarkBadge();
+        }
+
+        window.saveDiaryNote = function(event) {
+            event.preventDefault();
+            const input = document.getElementById('diaryInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const today = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
+            state.diaryNotes.unshift({
+                id: 'diary-' + Date.now(),
+                date: today,
+                text
+            });
+            input.value = '';
+            setSavedData('rg_diaries', state.diaryNotes);
+            renderDiaryList();
+            showToast('오늘의 비밀 연습 일기가 기록되었어요!', '🎀');
+        };
+
+        window.deleteDiaryNote = function(id) {
+            state.diaryNotes = state.diaryNotes.filter(d => d.id !== id);
+            setSavedData('rg_diaries', state.diaryNotes);
+            renderDiaryList();
+            showToast('일기가 삭제되었습니다.', '🗑️');
+        };
+
+        function renderDiaryList() {
+            const list = document.getElementById('diarySavedList');
+            if (!list) return;
+            if (state.diaryNotes.length === 0) {
+                list.innerHTML = '';
+                return;
+            }
+            list.innerHTML = state.diaryNotes.map(note => `
+                <div class="bg-white/95 border border-champagne-300 rounded-2xl p-3 flex items-start justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-bold text-champagne-500">👑 ${note.date}</span>
+                        <p class="text-xs text-ribbon-800 mt-0.5 leading-relaxed">${note.text}</p>
+                    </div>
+                    <button type="button" onclick="deleteDiaryNote('${note.id}')" class="text-[11px] text-ribbon-400 hover:text-ribbon-600 shrink-0">삭제</button>
+                </div>
+            `).join('');
+        }
+
+        function updateBookmarkBadge() {
+            const count = state.posts.filter(p => state.bookmarkedIds.includes(p.id)).length;
+            const badge = document.getElementById('navBookmarkBadge');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        window.toggleLike = async function(postId) {
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+            const likedBy = Array.isArray(post.likedBy) ? post.likedBy : [];
+            const alreadyLiked = likedBy.includes(state.userId);
+
+            if (state.isCloudReady && state.user && db) {
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts', postId);
+                await updateDoc(postRef, {
+                    likes: increment(alreadyLiked ? -1 : 1),
+                    likedBy: alreadyLiked ? arrayRemove(state.userId) : arrayUnion(state.userId)
+                });
+            } else {
+                post.likes = (post.likes || 0) + (alreadyLiked ? -1 : 1);
+                post.likedBy = alreadyLiked ? likedBy.filter(id => id !== state.userId) : [...likedBy, state.userId];
+                persistOfflineState();
+                renderFeed();
+                if (state.activeTab === 'my') renderMyPractice();
+            }
+            if (!alreadyLiked) showToast('꿈나무에게 따뜻한 응원을 보냈어요!', '💖');
+        };
+
+        window.toggleBookmark = function(postId) {
+            const idx = state.bookmarkedIds.indexOf(postId);
+            const added = idx === -1;
+            if (added) {
+                state.bookmarkedIds.push(postId);
+            } else {
+                state.bookmarkedIds.splice(idx, 1);
+            }
+            setSavedData('rg_bookmarks', state.bookmarkedIds);
+            showToast(added ? '내 연습장 보석함에 저장되었습니다!' : '저장이 해제되었습니다.', added ? '👑' : '📌');
+            renderFeed();
+            if (state.activeTab === 'my') renderMyPractice();
+        };
+
+        window.focusCommentInput = function(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            if (input) input.focus();
+        };
+
+        window.addComment = async function(event, postId) {
+            event.preventDefault();
+            const authorInput = document.getElementById(`comment-author-${postId}`);
+            const textInput = document.getElementById(`comment-input-${postId}`);
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : '꿈나무 가족';
+            const newComment = { author, text, createdAtMs: Date.now() };
+
+            textInput.value = '';
+            if (state.isCloudReady && state.user && db) {
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts', postId);
+                await updateDoc(postRef, {
+                    comments: arrayUnion(newComment)
+                });
+            } else {
+                const post = state.posts.find(p => p.id === postId);
+                if (post) {
+                    post.comments = [...(post.comments || []), newComment];
+                    persistOfflineState();
+                    renderFeed();
+                    if (state.activeTab === 'my') renderMyPractice();
+                }
+            }
+            showToast('모두에게 따뜻한 댓글이 공유되었어요!', '💬');
+        };
+
+        window.openWriteModal = function() {
+            ensureCoachPermission(() => {
+                document.getElementById('writeModal').classList.remove('hidden');
+            });
+        };
+
+        window.deleteSharedPost = async function(postId) {
+            ensureCoachPermission(async () => {
+                if (state.isCloudReady && state.user && db) {
+                    const { deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts', postId));
+                } else {
+                    state.posts = state.posts.filter(p => p.id !== postId);
+                    persistOfflineState();
+                    renderFeed();
+                }
+                showToast('게시글이 삭제되었습니다.', '🗑️');
+            });
+        };
+
+        window.closeWriteModal = function() {
+            document.getElementById('writeModal').classList.add('hidden');
+            clearPostImage();
+        };
+
+        window.submitPost = async function(event) {
+            event.preventDefault();
+            if (!state.isCoachUnlocked) {
+                ensureCoachPermission(() => {});
+                return;
+            }
+            const category = document.getElementById('postCategory').value;
+            const author = document.getElementById('postAuthor').value.trim();
+            const title = document.getElementById('postTitle').value.trim();
+            const videoUrl = document.getElementById('postVideoUrl').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+
+            if (!author || !title || !content) return;
+
+            const btn = document.getElementById('submitPostBtn');
+            btn.disabled = true;
+            btn.textContent = '공유하는 중... ✨';
+
+            const newPost = {
+                category,
+                title,
+                author,
+                createdAtMs: Date.now(),
+                content,
+                imageUrl: state.draftPostImage || '',
+                videoUrl,
+                likes: 1,
+                likedBy: [state.userId],
+                comments: []
+            };
+
+            try {
+                if (state.isCloudReady && state.user && db) {
+                    const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'ribbonstar_posts');
+                    await addDoc(postsCol, newPost);
+                } else {
+                    state.posts.unshift({ id: 'local-' + Date.now(), ...newPost });
+                    persistOfflineState();
+                    renderFeed();
+                }
+
+                document.getElementById('postForm').reset();
+                clearPostImage();
+                closeWriteModal();
+
+                setCategory('전체');
+                switchTab('feed');
+                showToast('소중한 리듬체조 정보가 등록되었어요!', '👑');
+            } catch (err) {
+                showToast('게시물 등록 중 오류가 발생했어요. 다시 시도해 주세요.', '⚠️');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '모두에게 공유하기 ✨';
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCoachModeUI();
+            renderHeroText();
+            renderInstagramLink();
+            renderHeroPhoto();
+            renderStretchChecklist();
+            refreshApparatusThumbnails();
+            selectApparatus('hoop');
+            lucide.createIcons();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
